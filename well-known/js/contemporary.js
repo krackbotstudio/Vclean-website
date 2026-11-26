@@ -276,4 +276,57 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   window.addEventListener('scroll', updateScrollspy);
+
+  // ========================================================================
+  // STUDIO SCROLL-REVEAL & STAGGERED TRANSITION ENGINE
+  // ========================================================================
+  const revealTargets = [
+    '.hero-punchline-block',
+    '.hero-metric-card',
+    '.hero-map-center-stage',
+    '.about-modern-grid',
+    '#services .section-head-center',
+    '.service-card-minimal',
+    '#how-it-works > div:first-child',
+    '.step-card-clean',
+    '.vclean-app-banner-modern',
+    '.footer-modern-box'
+  ];
+
+  const staggerGroups = [
+    '.services-minimal-grid .service-card-minimal',
+    '.steps-four-grid .step-card-clean',
+    '.flank-left .hero-metric-card',
+    '.flank-right .hero-metric-card'
+  ];
+
+  // Assign stagger delays to grid children
+  staggerGroups.forEach(selector => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      el.style.setProperty('--reveal-delay', `${idx * 90}ms`);
+    });
+  });
+
+  const allRevealEls = document.querySelectorAll(revealTargets.join(', '));
+  allRevealEls.forEach(el => {
+    el.classList.add('studio-reveal');
+  });
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    allRevealEls.forEach(el => revealObserver.observe(el));
+  } else {
+    allRevealEls.forEach(el => el.classList.add('is-visible'));
+  }
 });
