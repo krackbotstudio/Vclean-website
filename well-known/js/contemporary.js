@@ -280,19 +280,6 @@ document.addEventListener('DOMContentLoaded', function () {
   // ========================================================================
   // STUDIO SCROLL-REVEAL & STAGGERED TRANSITION ENGINE
   // ========================================================================
-  const revealTargets = [
-    '.hero-punchline-block',
-    '.hero-metric-card',
-    '.hero-map-center-stage',
-    '.about-modern-grid',
-    '#services .section-head-center',
-    '.service-card-minimal',
-    '#how-it-works > div:first-child',
-    '.step-card-clean',
-    '.vclean-app-banner-modern',
-    '.footer-modern-box'
-  ];
-
   const staggerGroups = [
     '.services-minimal-grid .service-card-minimal',
     '.steps-four-grid .step-card-clean',
@@ -303,30 +290,58 @@ document.addEventListener('DOMContentLoaded', function () {
   // Assign stagger delays to grid children
   staggerGroups.forEach(selector => {
     document.querySelectorAll(selector).forEach((el, idx) => {
-      el.style.setProperty('--reveal-delay', `${idx * 90}ms`);
+      el.style.setProperty('--reveal-delay', `${idx * 80}ms`);
     });
   });
 
-  const allRevealEls = document.querySelectorAll(revealTargets.join(', '));
+  // Reveal targets — these get animation classes
+  const revealSelectors = [
+    '.hero-punchline-block',
+    '.hero-map-center-stage',
+    '#services .section-head-center',
+    '#how-it-works h2',
+    '#how-it-works > div:first-child',
+    '.vclean-app-banner-modern'
+  ];
+  const revealCardSelectors = [
+    '.hero-metric-card',
+    '.service-card-minimal',
+    '.step-card-clean',
+    '.about-modern-grid'
+  ];
+
+  const allRevealEls = document.querySelectorAll(
+    [...revealSelectors, ...revealCardSelectors].join(', ')
+  );
+
   allRevealEls.forEach(el => {
     el.classList.add('studio-reveal');
   });
+
+  function revealEl(el) {
+    el.classList.add('is-visible');
+  }
 
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+          revealEl(entry.target);
           observer.unobserve(entry.target);
         }
       });
     }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0,
+      rootMargin: '0px 0px -20px 0px'
     });
 
     allRevealEls.forEach(el => revealObserver.observe(el));
   } else {
-    allRevealEls.forEach(el => el.classList.add('is-visible'));
+    allRevealEls.forEach(el => revealEl(el));
   }
+
+  // Safety fallback: reveal everything after 1.5s in case observer misses
+  setTimeout(() => {
+    allRevealEls.forEach(el => revealEl(el));
+  }, 1500);
 });

@@ -579,16 +579,254 @@
 	<!-- Wix Studio Visual Language & Smooth Transitions -->
 	<style id="wix-studio-visual-language">
 		:root {
-			--studio-bg: #F7F8FC;
+			--studio-bg: #F4F5FA;
 			--studio-surface: #FFFFFF;
-			--studio-ink: #0E111D;
-			--studio-muted: #525866;
-			--studio-border: rgba(14, 17, 29, 0.08);
-			--studio-border-hover: rgba(109, 56, 245, 0.32);
+			--studio-ink: #0C0F1D;
+			--studio-muted: #4E5668;
+			--studio-border: rgba(12, 15, 29, 0.09);
+			--studio-border-hover: rgba(109, 56, 245, 0.35);
 			--studio-accent: #6D38F5;
-			--studio-accent-2: #8B5CF6;
+			--studio-accent-soft: rgba(109, 56, 245, 0.07);
 			--studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
 		}
+
+		body {
+			background-color: var(--studio-bg) !important;
+		}
+
+		/* ── SCROLL-REVEAL ENGINE ─────────────────────── */
+		.studio-reveal {
+			opacity: 0;
+			transform: translateY(32px);
+			transition:
+				opacity 0.65s var(--studio-ease) var(--reveal-delay, 0ms),
+				transform 0.65s var(--studio-ease) var(--reveal-delay, 0ms);
+			will-change: opacity, transform;
+		}
+		.studio-reveal.is-visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.studio-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+		}
+
+		/* ── HERO — Gradient Backdrop ─────────────────── */
+		.contemporary-hero {
+			background:
+				radial-gradient(ellipse 1100px 500px at 50% -40px, rgba(109, 56, 245, 0.1) 0%, transparent 72%),
+				linear-gradient(180deg, #FFFFFF 0%, var(--studio-bg) 100%) !important;
+			padding-top: 128px !important;
+			padding-bottom: 52px !important;
+		}
+
+		.hero-punchline-title {
+			color: var(--studio-ink) !important;
+			letter-spacing: -0.035em !important;
+			line-height: 1.07 !important;
+		}
+
+		/* ── NAVBAR — Glass + Transition ─────────────── */
+		.nav-floating-pill {
+			border: 1px solid rgba(12, 15, 29, 0.08) !important;
+			box-shadow: 0 4px 20px rgba(12, 15, 29, 0.05), 0 1px 2px rgba(12, 15, 29, 0.03) !important;
+			transition: box-shadow 0.4s var(--studio-ease), background 0.4s var(--studio-ease) !important;
+		}
+		#js-init-sticky.fixed .nav-floating-pill {
+			box-shadow: 0 12px 36px rgba(12, 15, 29, 0.09), 0 2px 6px rgba(12, 15, 29, 0.04) !important;
+		}
+		.nav-pill-list > li > a {
+			transition: color 0.22s var(--studio-ease), background 0.22s var(--studio-ease) !important;
+		}
+		.nav-order-btn {
+			transition: transform 0.3s var(--studio-ease), box-shadow 0.3s var(--studio-ease) !important;
+		}
+		.nav-order-btn:hover {
+			transform: translateY(-2px) !important;
+			box-shadow: 0 10px 24px rgba(109, 56, 245, 0.4) !important;
+		}
+		.nav-franchise-btn:hover,
+		.nav-phone-pill:hover {
+			transform: translateY(-1px) !important;
+		}
+
+		/* ── HERO METRIC CARDS ────────────────────────── */
+		.hero-metric-card {
+			background: var(--studio-surface) !important;
+			border: 1px solid rgba(12, 15, 29, 0.08) !important;
+			border-radius: 20px !important;
+			box-shadow: 0 2px 8px rgba(12, 15, 29, 0.04), 0 10px 24px rgba(12, 15, 29, 0.05) !important;
+			transition: transform 0.38s var(--studio-ease), box-shadow 0.38s var(--studio-ease), border-color 0.38s var(--studio-ease) !important;
+		}
+		.hero-metric-card:hover {
+			transform: translateY(-6px) scale(1.015) !important;
+			border-color: var(--studio-border-hover) !important;
+			box-shadow: 0 20px 40px rgba(109, 56, 245, 0.12), 0 4px 12px rgba(12, 15, 29, 0.05) !important;
+		}
+		.metric-icon-box { transition: transform 0.35s var(--studio-ease); }
+		.hero-metric-card:hover .metric-icon-box { transform: scale(1.1) rotate(-5deg); }
+
+		/* ── MARQUEE TICKER ───────────────────────────── */
+		.contemporary-ticker, .ticker-wrap {
+			background: #FFFFFF !important;
+			border-top: 1px solid rgba(12, 15, 29, 0.07) !important;
+			border-bottom: 1px solid rgba(12, 15, 29, 0.07) !important;
+		}
+		.ticker-track { transition: none; }
+		.contemporary-ticker:hover .ticker-track,
+		.ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+
+		/* ── ABOUT SECTION — Bold 2-col card ─────────── */
+		#about {
+			padding: 88px 0 72px !important;
+		}
+		.about-modern-grid {
+			border: 1px solid rgba(12, 15, 29, 0.08) !important;
+			border-radius: 28px !important;
+			box-shadow: 0 4px 12px rgba(12, 15, 29, 0.03), 0 24px 56px rgba(12, 15, 29, 0.07) !important;
+		}
+		.about-img-panel img {
+			transition: transform 0.9s var(--studio-ease) !important;
+		}
+		.about-modern-grid:hover .about-img-panel img {
+			transform: scale(1.05) !important;
+		}
+		.about-content-panel a {
+			transition: transform 0.3s var(--studio-ease), box-shadow 0.3s var(--studio-ease) !important;
+		}
+		.about-content-panel a:hover {
+			transform: translateY(-2px) !important;
+		}
+
+		/* ── SERVICES — Wix Studio card system ───────── */
+		.contemporary-services {
+			padding: 88px 0 80px !important;
+			background: var(--studio-surface) !important;
+		}
+		.service-card-minimal {
+			background: #FAFBFF !important;
+			border: 1px solid rgba(12, 15, 29, 0.08) !important;
+			border-radius: 22px !important;
+			box-shadow: 0 1px 4px rgba(12, 15, 29, 0.025), 0 8px 22px rgba(12, 15, 29, 0.04) !important;
+			transition:
+				transform 0.4s var(--studio-ease),
+				box-shadow 0.4s var(--studio-ease),
+				border-color 0.38s var(--studio-ease),
+				background 0.38s var(--studio-ease) !important;
+		}
+		.service-card-minimal:hover {
+			background: #FFFFFF !important;
+			transform: translateY(-8px) !important;
+			border-color: var(--studio-border-hover) !important;
+			box-shadow: 0 20px 44px rgba(12, 15, 29, 0.08), 0 4px 14px rgba(109, 56, 245, 0.07) !important;
+		}
+		/* Accent top-bar: wipe from left on hover */
+		.service-card-minimal::before {
+			height: 3px !important;
+			border-radius: 0 !important;
+			transform: scaleX(0) !important;
+			transform-origin: left center !important;
+			opacity: 1 !important;
+			transition: transform 0.42s var(--studio-ease) !important;
+		}
+		.service-card-minimal:hover::before {
+			transform: scaleX(1) !important;
+		}
+		.service-card-minimal::after {
+			transition: opacity 0.3s var(--studio-ease), transform 0.3s var(--studio-ease) !important;
+		}
+		.service-icon-box {
+			transition: transform 0.35s var(--studio-ease) !important;
+		}
+		.service-card-minimal:hover .service-icon-box {
+			transform: scale(1.12) rotate(-5deg) !important;
+		}
+
+		/* ── HOW IT WORKS ─────────────────────────────── */
+		#how-it-works {
+			padding: 72px 0 88px !important;
+			background: var(--studio-bg) !important;
+		}
+		.step-card-clean {
+			background: #FFFFFF !important;
+			border: 1px solid rgba(12, 15, 29, 0.08) !important;
+			border-radius: 22px !important;
+			box-shadow: 0 1px 4px rgba(12, 15, 29, 0.025), 0 8px 22px rgba(12, 15, 29, 0.04) !important;
+			transition:
+				transform 0.4s var(--studio-ease),
+				box-shadow 0.4s var(--studio-ease),
+				border-color 0.38s var(--studio-ease) !important;
+		}
+		.step-card-clean:hover {
+			transform: translateY(-7px) !important;
+			border-color: var(--studio-border-hover) !important;
+			box-shadow: 0 20px 44px rgba(12, 15, 29, 0.08), 0 4px 12px rgba(109, 56, 245, 0.07) !important;
+		}
+		.step-card-clean::before {
+			height: 3px !important;
+			border-radius: 0 !important;
+			transform: scaleX(0) !important;
+			transform-origin: left center !important;
+			opacity: 1 !important;
+			transition: transform 0.42s var(--studio-ease) !important;
+		}
+		.step-card-clean:hover::before {
+			transform: scaleX(1) !important;
+		}
+		.step-card-clean:hover .service-icon-box {
+			transform: scale(1.1) rotate(-5deg) !important;
+		}
+
+		/* ── APP BANNER — High-Contrast Dark ─────────── */
+		.vclean-app-banner-modern {
+			background: linear-gradient(130deg, #0C0F1D 0%, #1B1255 55%, #4B1FBF 100%) !important;
+			border: 1px solid rgba(255, 255, 255, 0.08) !important;
+			box-shadow: 0 30px 70px rgba(12, 15, 29, 0.32), 0 4px 16px rgba(12, 15, 29, 0.14) !important;
+		}
+		.app-phone-mockup {
+			transition: transform 0.55s var(--studio-ease) !important;
+		}
+		.vclean-app-banner-modern:hover .app-phone-mockup {
+			transform: rotate(0deg) translateY(-10px) scale(1.025) !important;
+		}
+		.store-badge-link {
+			transition: transform 0.3s var(--studio-ease), filter 0.3s var(--studio-ease) !important;
+		}
+		.store-badge-link:hover {
+			transform: translateY(-4px) !important;
+			filter: brightness(1.08) !important;
+		}
+
+		/* ── FOOTER ───────────────────────────────────── */
+		.footer-modern-box {
+			border: 1px solid rgba(12, 15, 29, 0.08) !important;
+		}
+		.footer-links-list a {
+			display: inline-block;
+			transition: color 0.22s var(--studio-ease), transform 0.22s var(--studio-ease) !important;
+		}
+		.footer-links-list a:hover {
+			color: var(--studio-accent) !important;
+			transform: translateX(4px) !important;
+		}
+		.footer-brand .d-flex a {
+			transition: transform 0.3s var(--studio-ease), background 0.3s var(--studio-ease), color 0.3s var(--studio-ease) !important;
+		}
+		.footer-brand .d-flex a:hover {
+			transform: translateY(-3px) scale(1.08) !important;
+			background: var(--studio-accent) !important;
+			color: #FFFFFF !important;
+		}
+
+		/* ── RESPONSIVE ───────────────────────────────── */
+		@media (max-width: 768px) {
+			#about { padding: 52px 0 44px !important; }
+			.contemporary-services { padding: 52px 0 48px !important; }
+			#how-it-works { padding: 44px 0 56px !important; }
+		}
+	</style>
+
+	<!-- jQuery -->
 
 		body {
 			background-color: var(--studio-bg) !important;
